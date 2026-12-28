@@ -28,17 +28,36 @@ function convertTemperature(value, from, to) {
 }
 
 convertButton.addEventListener("click", function () {
-  const value = Number(temperatureInput.value);
+  const input = temperatureInput.value.trim();
+  const value = Number(input);
   const from = fromSelect.value;
   const to = toSelect.value;
 
-  if (temperatureInput.value === "") {
+  // Validate empty input
+  if (input === "") {
     resultDisplay.textContent = "Enter a temperature!";
+    return;
+  }
+
+  // Validate numeric input
+  if (!Number.isFinite(value)) {
+    resultDisplay.textContent = "Please enter a valid number!";
+    return;
+  }
+
+  // Validate absolute zero
+  const celsius = from === "C"
+    ? value
+    : from === "F"
+      ? (value - 32) * 5 / 9
+      : value - 273.15;
+
+  if (celsius < -273.15) {
+    resultDisplay.textContent = "Temperature cannot be below absolute zero!";
     return;
   }
 
   const result = convertTemperature(value, from, to);
 
-  resultDisplay.textContent =
-    `${result.toFixed(2)} °${to}`;
+  resultDisplay.textContent = `${result.toFixed(2)} °${to}`;
 });
