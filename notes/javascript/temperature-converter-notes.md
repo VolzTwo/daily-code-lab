@@ -117,4 +117,4 @@ Through this project, I practiced:
 
 ## Related Project
 
-[Temperature Converter](../../tools/javascript/temperature-converter/Index.html)
+[Temperature Converter](../../tools/javascript/temperature-converter/index.html)
