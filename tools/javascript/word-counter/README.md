@@ -2,6 +2,10 @@
 
 A simple JavaScript tool to count words, characters, and lines.
 
+## Live Demo
+
+Try it here: [Word Counter](https://volztwo.github.io/daily-code-lab/tools/javascript/word-counter/)
+
 ## Features
 
 - Count total words.
@@ -19,7 +23,7 @@ A simple JavaScript tool to count words, characters, and lines.
 
 ## How to Use
 
-1. Open `index.html` in a web browser or https://volztwo.github.io/daily-code-lab/tools/javascript/temperature-converter/.
+1. Open the live demo.
 2. Type or paste text into the textarea.
 3. View the statistics automatically.
 4. Click "Clear text" to reset the input.
@@ -30,4 +34,4 @@ Version 1.0 - Basic implementation.
 
 ## Part of
 
-daily-code-lab
+[daily-code-lab](https://github.com/VolzTwo/daily-code-lab)
