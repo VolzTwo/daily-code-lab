@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple tool to count words, characters, and lines.">
+  <title>Word Counter | Daily Code Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <p class="eyebrow">DAILY CODE LAB / MICRO-TOOLS</p>
+      <h1>Word Counter</h1>
+      <p class="subtitle">
+        Count words, characters, and lines in your text.
+      </p>
+    </header>
+
+    <section class="workspace">
+      <label for="text-input">Your text</label>
+
+      <textarea
+        id="text-input"
+        placeholder="Start typing or paste your text here..."
+        spellcheck="true"
+      ></textarea>
+
+      <div class="statistics" aria-live="polite">
+        <div class="stat">
+          <span id="word-count">0</span>
+          <p>Words</p>
+        </div>
+
+        <div class="stat">
+          <span id="character-count">0</span>
+          <p>Characters</p>
+        </div>
+
+        <div class="stat">
+          <span id="no-space-count">0</span>
+          <p>Without spaces</p>
+        </div>
+
+        <div class="stat">
+          <span id="line-count">0</span>
+          <p>Lines</p>
+        </div>
+      </div>
+
+      <button id="clear-button" type="button">
+        Clear text
+      </button>
+    </section>
+
+    <footer>
+      <p>Built as a JavaScript learning project.</p>
+    </footer>
+  </main>
+</body>
+</html>
