@@ -7,36 +7,42 @@ const lineCount = document.getElementById("line-count");
 
 const clearButton = document.getElementById("clear-button");
 
-function updateCount() {
-  const text = textInput.value;
+// Calculate text statistics
+function calculateStats(text) {
+  const characters = Array.from(text);
 
-  // Count characters
-  characterCount.textContent = text.length;
+  const words = text.match(/\S+/gu) || [];
 
-  // Count characters without whitespace
-  noSpaceCount.textContent = text.replace(/\s/g, "").length;
+  const charactersWithoutSpaces = characters.filter(
+    character => !/\s/u.test(character)
+  );
 
-  // Count words
-  const trimmedText = text.trim();
-
-  const words = trimmedText
-    ? trimmedText.split(/\s+/)
-    : [];
-
-  wordCount.textContent = words.length;
-
-  // Count lines
   const lines = text
-    ? text.split(/\r\n|\r|\n/)
-    : [];
+    ? text.split(/\r\n|\r|\n/).length
+    : 0;
 
-  lineCount.textContent = lines.length;
+  return {
+    words: words.length,
+    characters: characters.length,
+    charactersWithoutSpaces: charactersWithoutSpaces.length,
+    lines
+  };
 }
 
-// Update statistics while typing
+// Display statistics
+function updateCount() {
+  const stats = calculateStats(textInput.value);
+
+  wordCount.textContent = stats.words;
+  characterCount.textContent = stats.characters;
+  noSpaceCount.textContent = stats.charactersWithoutSpaces;
+  lineCount.textContent = stats.lines;
+}
+
+// Update while typing
 textInput.addEventListener("input", updateCount);
 
-// Clear all text
+// Clear text
 clearButton.addEventListener("click", () => {
   textInput.value = "";
   updateCount();
