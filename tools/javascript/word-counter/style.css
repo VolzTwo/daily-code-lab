@@ -54,14 +54,18 @@ label {
 }
 
 textarea {
+  display: block;
   width: 100%;
   min-height: 220px;
   padding: 14px;
+
   border: 1px solid #cbd2da;
   border-radius: 6px;
-  font: inherit;
+
+  font-family: inherit;
   font-size: 15px;
   line-height: 1.6;
+
   resize: vertical;
 }
 
@@ -72,19 +76,24 @@ textarea:focus {
 
 .statistics {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin: 20px 0;
 }
 
 .stat {
+  min-width: 0;
   padding: 16px 10px;
+
   background: #edf1f5;
   border-radius: 6px;
+
   text-align: center;
 }
 
 .stat span {
+  display: block;
+  overflow-wrap: anywhere;
   font-size: 25px;
   font-weight: 700;
 }
@@ -97,16 +106,23 @@ textarea:focus {
 
 button {
   padding: 11px 18px;
+
   border: 0;
   border-radius: 5px;
+
   background: #263b50;
   color: #ffffff;
+
   font-size: 14px;
   cursor: pointer;
 }
 
 button:hover {
   background: #385571;
+}
+
+button:active {
+  background: #1c2d3e;
 }
 
 button:focus-visible {
@@ -131,10 +147,17 @@ footer {
   }
 
   .statistics {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
   }
 
   h1 {
     font-size: 27px;
+  }
+}
+
+@media (max-width: 340px) {
+  .statistics {
+    grid-template-columns: 1fr;
   }
 }
