@@ -1,19 +1,25 @@
+
 # Word Counter
 
-A simple JavaScript tool to count words, characters, and lines.
+A simple JavaScript tool to count and analyze text in real time.
 
 ## Live Demo
 
-Try it here: [Word Counter](https://volztwo.github.io/daily-code-lab/tools/javascript/word-counter/)
+Try it here:
+
+[Word Counter - Live Demo](https://volztwo.github.io/daily-code-lab/tools/javascript/word-counter/)
 
 ## Features
 
 - Count total words.
 - Count total characters.
 - Count characters without whitespace.
+- Count total sentences.
+- Count total paragraphs.
 - Count total lines.
 - Automatically update statistics while typing.
 - Clear text with one click.
+- Responsive layout for mobile and desktop.
 
 ## Technologies
 
@@ -28,10 +34,20 @@ Try it here: [Word Counter](https://volztwo.github.io/daily-code-lab/tools/javas
 3. View the statistics automatically.
 4. Click "Clear text" to reset the input.
 
-## Project Status
+## Project Structure
 
-Version 1.0 - Basic implementation.
+```text
+word-counter/
+├── index.html
+├── style.css
+├── script.js
+└── README.md
+````
 
-## Part of
+### Project Status
 
-[daily-code-lab](https://github.com/VolzTwo/daily-code-lab)
+Version 1.1 - Extended statistics.
+
+### Part of
+
+[daily-code-lab](https://github.com/VolzTwo/daily-code-lab?utm_source=chatgpt.com)
